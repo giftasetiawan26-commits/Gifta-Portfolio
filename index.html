@@ -54,6 +54,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .v .ph i{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .3s}
 .v .ph:hover i{transform:scale(1.12)}
 .v .ph i::after{content:"";border-left:18px solid #000;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.v .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v .ph i{position:relative;z-index:1;box-shadow:0 4px 18px rgba(0,0,0,.4)}
 .v iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;z-index:2;background:#000}
 /* experience */
 .exp{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
@@ -162,16 +164,16 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--mut);font-size:.85re
 const EMBED=true;
 const S="1ItaMUXEGK-vp9nz4U0fl0NvTD81i4s1o 1ugUDj2jiLDpEXwDstD62YZ953ADtjnMD 176cfYKdx53ctCtxn_DPJ7oJczC1trqPf 1REwbMsd596uV72Z12XaeAgfnVadDihxV 1tnqe0VFLag8OEu0ShikPTjIvPhHdpMJm 1FX2DFJrqmvFV8rD9xmTOt5h0njVKxNq1 1Z11-TD_m0qygKwsarWW9UaeM4It4ChP1 1z3oYi-tMRZGKKqBEuYFftaEZK6KrQIai 1oMTwmJsYu02pEqsKaf5CAzxKejwJctWs 1w2Kh3PlGOm4s57sBuO39O6Mx_6vUj9Bf 1UU1xvfpYOLVQvBGoNxXKFdG3XF2OV8AP 1irO-R2oSYpPeOC8Cor5gmbnlEV6VevsM 1-6P_a2ezE9DmNaD4VAN86tjoWLY5hpnN 1bZbWmdp-0TE49zxwBYEQW0G85gLZp3gJ 1mz9geD3ig7hZ7EQ0dvdrN8uuUvaVHdVc 19SDl0OQQ4HmhKuWTAkIyDIry7pQ36MN4".split(" ");
 const L="1u0gxnqAWw2rCNFaHSbPakhTDvhC1ergK 1dqNK6skaAlg_Sp06y3zA8LORBJ3IVJbT 1NwoSXdq-_8JiivihYSUzMy1mFFegXMkh 1vaw-12qKibskHLpefZ6tuQ079jjesSum 1q8e_vR7v8E-jzCkdkQIXUU7kGbWCBTov".split(" ");
-const mk=(box,ids,w,h,lab)=>ids.forEach((id,i)=>{const d=document.createElement("div");d.className="v rv";d.dataset.id=id;d.dataset.w=w;d.dataset.h=h;
-d.innerHTML=`<a class="ph" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" aria-label="${lab} ${i+1}"><i></i></a>`;box.appendChild(d)});
-mk(gs,S,450,800,"Short form video");mk(gl,L,800,450,"Long form video");
+const mk=(box,ids,w,h,lab,th)=>ids.forEach((id,i)=>{const d=document.createElement("div");d.className="v rv"+(th?" sf":"");d.dataset.id=id;d.dataset.w=w;d.dataset.h=h;
+d.innerHTML=`<a class="ph" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" aria-label="${lab} ${i+1}">${th?`<img src="https://drive.google.com/thumbnail?id=${id}&sz=w480" referrerpolicy="no-referrer" loading="lazy" alt="" onerror="this.remove()">`:""}<i></i></a>`;box.appendChild(d);if(th)d.querySelector(".ph").addEventListener("click",e=>{if(!EMBED)return;e.preventDefault();load(d);e.currentTarget.style.display="none"})});
+mk(gs,S.slice(8).concat(S.slice(0,8)),450,800,"Short form video",1);mk(gl,L,800,450,"Long form video");
 mq.innerHTML=("<span>Let’s Work Together!</span><span>✱</span>").repeat(16);
 ["Adobe Premiere Pro","DaVinci Resolve","CapCut","Canva","Photoshop","Figma","Frame.io","Asana","Slack","Google Workspace","Instagram Insights","TikTok Analytics","Meta Business Suite"].forEach(t=>chips.insertAdjacentHTML("beforeend",`<span>${t}</span>`));
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fit(d){const f=d.querySelector("iframe");if(f)f.style.transform=`scale(${d.clientWidth/d.dataset.w})`}
 function load(d){if(!EMBED||d.querySelector("iframe"))return;const f=document.createElement("iframe");f.src=`https://drive.google.com/file/d/${d.dataset.id}/preview`;f.loading="lazy";f.allow="autoplay;fullscreen";f.setAttribute("allowfullscreen","");f.style.width=d.dataset.w+"px";f.style.height=d.dataset.h+"px";d.appendChild(f);fit(d)}
 const vids=[...document.querySelectorAll(".v")];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");if(e.target.classList.contains("v"))load(e.target);if(e.target.querySelector("[data-n]"))cnt(e.target)}}),{rootMargin:"200px 0px"});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");if(e.target.classList.contains("v")&&!e.target.classList.contains("sf"))load(e.target);if(e.target.querySelector("[data-n]"))cnt(e.target)}}),{rootMargin:"200px 0px"});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 addEventListener("resize",()=>vids.forEach(fit));
 function cnt(e){e.querySelectorAll("[data-n]").forEach(s=>{if(s.done)return;s.done=1;const n=+s.dataset.n;if(RM){s.textContent=n;return}let t0=null;const st=t=>{t0=t0||t;const p=Math.min((t-t0)/1200,1);s.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
