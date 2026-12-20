@@ -167,7 +167,7 @@ const S="1ItaMUXEGK-vp9nz4U0fl0NvTD81i4s1o 1ugUDj2jiLDpEXwDstD62YZ953ADtjnMD 176
 const L="1u0gxnqAWw2rCNFaHSbPakhTDvhC1ergK 1dqNK6skaAlg_Sp06y3zA8LORBJ3IVJbT 1NwoSXdq-_8JiivihYSUzMy1mFFegXMkh 1vaw-12qKibskHLpefZ6tuQ079jjesSum 1q8e_vR7v8E-jzCkdkQIXUU7kGbWCBTov".split(" ");
 const mk=(box,ids,w,h,lab,th)=>ids.forEach((id,i)=>{const d=document.createElement("div");d.className="v rv"+(th?" sf":"");d.dataset.id=id;d.dataset.w=w;d.dataset.h=h;
 d.innerHTML=`<a class="ph" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" aria-label="${lab} ${i+1}">${th?`<img src="https://drive.google.com/thumbnail?id=${id}&sz=w480" referrerpolicy="no-referrer" loading="lazy" alt="" onerror="this.remove()">`:""}<i></i></a>`;box.appendChild(d);if(th)d.querySelector(".ph").addEventListener("click",e=>{if(!EMBED)return;e.preventDefault();load(d);e.currentTarget.style.display="none"})});
-mk(gs,S.slice(8).concat(S.slice(0,8)),450,800,"Short form video",1);mk(gl,L,800,450,"Long form video");
+mk(gs,[14,15,0,2,8,9,10,11,12,13,1,3,4,5,6,7].map(i=>S[i]),450,800,"Short form video",1);mk(gl,L,800,450,"Long form video");
 mq.innerHTML=("<span>Let’s Work Together!</span><span>✱</span>").repeat(16);
 ["Adobe Premiere Pro","DaVinci Resolve","CapCut","Canva","Photoshop","Figma","Frame.io","Asana","Slack","Google Workspace","Instagram Insights","TikTok Analytics","Meta Business Suite"].forEach(t=>chips.insertAdjacentHTML("beforeend",`<span>${t}</span>`));
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
